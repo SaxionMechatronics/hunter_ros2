@@ -13,16 +13,16 @@ def generate_launch_description():
     use_sim_time_arg = DeclareLaunchArgument('use_sim_time', default_value='false',
                                              description='Use simulation clock if true')
 
-    port_name_arg = DeclareLaunchArgument('port_name', default_value='can0',
-                                         description='CAN bus name, e.g. can0')
+    port_name_arg = DeclareLaunchArgument('port_name', default_value='can_hunter',
+                                         description='CAN bus name; can_hunter is the USB-CAN adapter, named by a systemd .link file on the host')
     odom_frame_arg = DeclareLaunchArgument('odom_frame', default_value='odom',
                                            description='Odometry frame id')
     base_link_frame_arg = DeclareLaunchArgument('base_frame', default_value='base_link',
                                                 description='Base link frame id')
     odom_topic_arg = DeclareLaunchArgument('odom_topic_name', default_value='odom',
                                            description='Odometry topic name')
-    robot_model_arg = DeclareLaunchArgument('robot_model', default_value='hunter2',
-                                           description='robot_model')
+    robot_model_arg = DeclareLaunchArgument('robot_model', default_value='hunter_se',
+                                           description='Robot model: hunter_se or hunter2; any other value uses the Hunter 1 parameters')
 
     simulated_robot_arg = DeclareLaunchArgument('simulated_robot', default_value='false',
                                                    description='Whether running with simulator')

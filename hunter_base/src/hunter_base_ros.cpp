@@ -60,9 +60,8 @@ void HunterBaseRos::LoadParameters() {
 bool HunterBaseRos::Initialize() {
 
   std::cout << "Robot base: Hunter" << std::endl;
-  ProtocolDetector detector;
-  if (detector.Connect(port_name_)) {
-    auto proto = detector.DetectProtocolVersion(5);
+  if (detector_.Connect(port_name_)) {
+    auto proto = detector_.DetectProtocolVersion(5);
     if (proto == ProtocolVersion::AGX_V1) {
       std::cout << "Detected protocol: AGX_V1" << std::endl;
       robot_ = std::unique_ptr<HunterRobot>(new HunterRobot(ProtocolVersion::AGX_V1));

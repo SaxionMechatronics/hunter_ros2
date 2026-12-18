@@ -16,6 +16,7 @@
 #include <rclcpp/rclcpp.hpp>
 
 #include "ugv_sdk/mobile_robot/hunter_robot.hpp"
+#include "ugv_sdk/utilities/protocol_detector.hpp"
 
 namespace westonrobot {
 class HunterBaseRos : public rclcpp::Node {
@@ -43,6 +44,10 @@ class HunterBaseRos : public rclcpp::Node {
   int version=2;
   bool is_omni_ = false;
   std::shared_ptr<HunterRobot> robot_;
+  // Must outlive Initialize(). ugv_sdk's CAN reader thread keeps running after
+  // detection and keeps calling the detector's callback; with a local detector
+  // it wrote into a dead stack frame and corrupted Run()'s rclcpp::Rate.
+  ProtocolDetector detector_;
   // std::shared_ptr<HunterMiniOmniRobot> omni_robot_;
 
   std::atomic<bool> keep_running_;

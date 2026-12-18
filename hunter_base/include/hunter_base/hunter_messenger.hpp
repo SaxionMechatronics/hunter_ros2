@@ -125,19 +125,26 @@ class HunterMessenger {
 
     auto actuator = hunter_->GetActuatorState();
 
+    // ugv_sdk leaves an actuator slot uninitialised until the robot has sent a
+    // frame for that motor, so motor_id can be garbage. Skip such slots instead
+    // of writing past the end of actuator_states.
+    const size_t n_actuators = status_msg.actuator_states.size();
     for (int i = 0; i < 3; ++i) {
       // actuator_hs_state
       uint8_t motor_id = actuator.actuator_hs_state[i].motor_id;
 
-      status_msg.actuator_states[motor_id].rpm =
-          actuator.actuator_hs_state[i].rpm;
-      status_msg.actuator_states[motor_id].current =
-          actuator.actuator_hs_state[i].current;
-      status_msg.actuator_states[motor_id].pulse_count =
-          actuator.actuator_hs_state[i].pulse_count;
+      if (motor_id < n_actuators) {
+        status_msg.actuator_states[motor_id].rpm =
+            actuator.actuator_hs_state[i].rpm;
+        status_msg.actuator_states[motor_id].current =
+            actuator.actuator_hs_state[i].current;
+        status_msg.actuator_states[motor_id].pulse_count =
+            actuator.actuator_hs_state[i].pulse_count;
+      }
 
       // actuator_ls_state
       motor_id = actuator.actuator_ls_state[i].motor_id;
+      if (motor_id >= n_actuators) continue;
 
       status_msg.actuator_states[motor_id].driver_voltage =
           actuator.actuator_ls_state[i].driver_voltage;
